@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>今日資料</title>
+</head>
+<body>
+  <h1>Google Sheets 今天的資料</h1>
+  <ul id="list"></ul>
+
+  <script>
+    const apiUrl = "https://script.google.com/macros/s/AKfycbw-4UkQOUIkxafmgl4ZcZlptfCceZPjF_Z1G-Q9QxsmsB8NX903wmcBeXS55ohKUa66iA/exec"; // ← 替換成你的部署 URL
+
+    async function loadData() {
+      try {
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+        const list = document.getElementById("list");
+
+        if (data.length === 0) {
+          list.innerHTML = "<li>今天沒有資料</li>";
+        } else {
+          list.innerHTML = data.map(item =>
+            `<li>${Object.values(item).join(" — ")}</li>`
+          ).join("");
+        }
+      } catch (err) {
+        document.getElementById("list").innerHTML = `<li>讀取資料失敗：${err}</li>`;
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
